@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List Haniparr</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel='stylesheet'>
+  </head>
+  <body
+    class="bg-white h-svh flex flex-col justify-center items-center gap-8 py-10 md:py-12 lg:py-20 px-10 md:px-20 lg:px-40"
+  >
+  <header>
+      <h1 class="text-4xl font-bold mb-4">Todo List Haniparr</h1>
+  </header>
+    <div class="border border-pink-300 shadow-2xl w-full   py-10 px-8 rounded-2xl">
+      <!-- Stats Section -->
+      <section class="mb-5">
+        <div class="grid grid-cols-4 gap-4 bg-pink-200/20 shadow-sm rounded-xl  lg:gap-8">
+          <div class="flex items-center py-4 px-6 border-r border-pink-300/50  justify-between ">
+            <div>
+              <h3 class="text-sm font-semibold text-left">Total Tasks</h3>
+              <p id="total-tasks" class="text-4xl font-black text-[#64c3c6]">0</p>
+            </div>
+            <i class='bx bx-task text-3xl'  style='color:#64c3c6'  ></i> 
+          </div>
+          <div class="flex items-center py-4 px-6 border-r border-pink-300/50  justify-between ">
+            <div>
+              <h3 class="text-sm font-semibold text-left">Completed Tasks</h3>
+              <p id="completed-tasks" class="text-4xl font-black text-green-400">0</p>
+            </div>
+            <i class='bx bx-check-circle text-3xl'  style='color:#05df72'  ></i> 
+          </div>
+          <div class="flex items-center py-4 px-6 border-r border-pink-300/50  justify-between ">
+            <div>
+              <h3 class="text-sm font-semibold text-left">Pending Tasks</h3>
+              <p id="pending-tasks" class="text-4xl font-black text-amber-400">0</p>
+            </div>
+            <i class='bx bx-time text-3xl'  style='color:#f59e0b'  ></i> 
+          </div>
+          <div class="flex items-center py-4 px-6  border-pink-300/50  justify-between ">
+            <div>
+              <h3 class="text-sm font-semibold text-left">Progress</h3>
+              <p id="progress" class="text-4xl font-black text-blue-400">0%</p>
+            </div>
+            <i class='bx bx-pie-chart-alt text-3xl'  style='color:#3b82f6'  ></i> 
+          </div>
+        </div>
+      </section>
+      <!-- Progress Bar Section -->
+       <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+            <div class="progress-bar bg-blue-400 h-3 rounded-full transition-all duration-500" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+      <!-- Input Section -->
+      <section>
+        <form class="flex justify-between gap-4">
+          <input
+            type="text"
+            id="task"
+            name="task"
+            class="border border-pink-300 rounded-full w-80 px-6 py-2 focus:outline-pink-400"
+            placeholder="Add a to do.."
+          />
+          <input
+            type="date"
+            id="due-date"
+            name="due-date"
+            class="border border-pink-300 rounded-full w-80 px-4 py-2 focus:outline-pink-400"
+            placeholder="Add Due Date"
+          />
+          <button
+            type="submit"
+            id="add-btn"
+            onclick="addTodo()"
+            class="bg-pink-400 rounded-md w-10 h-10 flex justify-center items-center p-2"
+          >
+            <i class='bx bx-plus text-2xl'  style='color:#ffffff'  ></i> 
+          </button>
+           <button
+            type="submit"
+            id="update-btn"
+            onclick="updateTodo()"
+            class="bg-pink-400  rounded-md w-10 h-10"
+            style="display: none;"
+          >
+            <i class='bx bx-check text-2xl'  style='color:#ffffff'  ></i> 
+          </button>
+        </form>
+      </section>
+      <!-- Action Section -->
+      <section class="flex pt-2 justify-between">
+        <div>
+          <button class="border rounded-full px-4 py-2">
+            <select id="filter" onchange="filterTodos()">
+              <option value="all">All</option>
+              <option value="date">Date</option>
+              <option value="name">Name</option>
+              <option value="completed" ">
+                Completed
+              </option>
+              <option value="pending">Pending</option>
+            </select>
+          </button>
+        </div>
+        <div>
+          <button
+            id="delete-btn"
+            onclick="deleteAllTodo()"
+            class="bg-pink-600 rounded-md px-4 py-2 flex justify-center items-center gap-2 text-white"
+          >
+           <i class='bx bx-trash text-2xl'  style='color:#ffffff'  ></i> Delete All
+          </button>
+        </div>
+      </section>
+      <!-- To Do List Section -->
+      <section class="pt-4">
+        <ul class="list-disc">
+          <table class="w-full bg-pink-200/20 border-collapse rounded-md overflow-hidden">
+            <thead class="bg-pink-200/40">
+              <tr>
+                <th class="py-2 w-2/6 text-left px-4">Task</th>
+                <th class="py-2 w-1/5 text-left px-4">Due Date</th>
+                <th class="py-2 w-1/5 text-left px-4">Status</th>
+                <th class="py-2 w-2/6 text-left px-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="mb-2" id="todo-list">
+              <!-- To Do Items will be dynamically added here -->
+              <td colspan="4" class="text-center px-8 py-2">No Task Found</td>
+            </tbody>
+          </table>
+        </ul>
+      </section>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>
