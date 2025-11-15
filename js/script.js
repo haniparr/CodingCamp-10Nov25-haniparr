@@ -79,8 +79,8 @@ function renderTodos() {
           >
             ${
               todo.completed
-                ? `<i class='bx bx-check text-2xl'  style='color:#ffffff'  ></i> `
-                : `<i class='bx bx-x text-2xl'  style='color:#ffffff'  ></i> `
+                ? `<i class='bx bx-x text-2xl'  style='color:#ffffff'  ></i> `
+                : `<i class='bx bx-check text-2xl'  style='color:#ffffff'  ></i> `
             }
           </button> 
           <button class="bg-blue-500 text-white p-1 rounded flex justify-center items-center" onclick="editTodo(${id})"> 
